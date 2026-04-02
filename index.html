@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MEMORY ARCADE · 카드 뒤집기</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Orbitron:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="arcade-bg" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div class="page">
+      <header class="header">
+        <p class="header-badge"><span class="badge-dot"></span> MEMORY ARCADE</p>
+        <div class="title-frame">
+          <h1 class="title">카드 뒤집기</h1>
+        </div>
+        <p class="tagline">같은 카드를 맞추면 CLEAR! 시간과 이동 횟수를 겨뤄 보세요.</p>
+      </header>
+
+      <section class="toolbar game-panel" aria-label="게임 설정">
+        <div class="difficulty" role="group" aria-label="난이도">
+          <span class="toolbar-label">DIFFICULTY</span>
+          <button type="button" class="chip is-active" data-pairs="4" aria-pressed="true">
+            LV.1 · 4쌍
+          </button>
+          <button type="button" class="chip" data-pairs="6" aria-pressed="false">
+            LV.2 · 6쌍
+          </button>
+          <button type="button" class="chip" data-pairs="8" aria-pressed="false">
+            LV.3 · 8쌍
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-new-game">NEW GAME</button>
+      </section>
+
+      <section class="hud game-panel hud-panel" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value" id="stat-time">0:00</span>
+        </div>
+        <div class="stat stat-moves">
+          <span class="stat-label">MOVES</span>
+          <span class="stat-value" id="stat-moves">0</span>
+        </div>
+      </section>
+
+      <main class="board-wrap board-arcade">
+        <div class="board-bezel">
+          <div class="bezel-corner bezel-tl" aria-hidden="true"></div>
+          <div class="bezel-corner bezel-tr" aria-hidden="true"></div>
+          <div class="bezel-corner bezel-bl" aria-hidden="true"></div>
+          <div class="bezel-corner bezel-br" aria-hidden="true"></div>
+          <div class="board-screen">
+            <div id="board" class="board" aria-label="카드 판"></div>
+          </div>
+        </div>
+      </main>
+
+      <section class="leaderboard-section game-panel" aria-labelledby="leaderboard-heading">
+        <div class="leaderboard-head">
+          <h2 id="leaderboard-heading" class="section-title">
+            <span class="section-icon" aria-hidden="true">▶</span> HALL OF FAME
+          </h2>
+          <p class="leaderboard-hint" id="leaderboard-status">
+            Supabase 설정 시 이 난이도 기준 상위 기록이 표시됩니다.
+          </p>
+        </div>
+        <ol class="leaderboard-list" id="leaderboard-list"></ol>
+      </section>
+    </div>
+
+    <div
+      class="modal"
+      id="win-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="win-title"
+      hidden
+    >
+      <div class="modal-backdrop" id="win-modal-backdrop" tabindex="-1"></div>
+      <div class="modal-panel victory-panel">
+        <div class="victory-burst" aria-hidden="true"></div>
+        <p class="victory-label">STAGE CLEAR</p>
+        <h2 id="win-title" class="modal-title">완료!</h2>
+        <p class="modal-stats">
+          TIME <strong id="win-time"></strong> · MOVES <strong id="win-moves"></strong>
+        </p>
+        <p class="modal-hint" id="win-local-msg" hidden>
+          Supabase에 연결되지 않아 기록은 저장되지 않습니다.
+        </p>
+        <form id="score-form" class="score-form">
+          <label class="field-label" for="player-name">PLAYER NAME</label>
+          <input
+            type="text"
+            id="player-name"
+            name="player_name"
+            maxlength="24"
+            autocomplete="nickname"
+            placeholder="닉네임 입력"
+            required
+          />
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary" id="btn-submit-score">SUBMIT</button>
+            <button type="button" class="btn btn-ghost" id="btn-skip-score">SKIP</button>
+          </div>
+        </form>
+        <p class="form-error" id="score-error" role="alert" hidden></p>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-play-again">PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <script>
+      window.SUPABASE_URL = window.SUPABASE_URL || "";
+      window.SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "";
+    </script>
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

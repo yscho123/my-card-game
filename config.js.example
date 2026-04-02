@@ -1,0 +1,5 @@
+/**
+ * 복사 후 config.js 로 저장해 사용하세요.
+ */
+window.SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+window.SUPABASE_ANON_KEY = "sb_publishable_... 또는 anon JWT";
